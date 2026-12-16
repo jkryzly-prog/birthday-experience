@@ -1,0 +1,1167 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080B16">
+    <meta name="description" content="تجربة عيد ميلاد رقمية مميزة">
+    <title>تجربة عيد الميلاد | نصرالله</title>
+
+    <style>
+        :root {
+            --bg: #080B16;
+            --bg-secondary: #0D1222;
+            --primary: #6D7CFF;
+            --secondary: #B36DFF;
+            --accent: #54D9FF;
+            --text: #F4F6FF;
+            --muted: #8D96B2;
+            --glass: rgba(16,22,42,.72);
+            --border: rgba(141,150,178,.16);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100svh;
+            overflow-x: hidden;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 5px;
+        }
+
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(
+                    ellipse at 50% 45%,
+                    rgba(109,124,255,.09),
+                    transparent 45%
+                ),
+                linear-gradient(145deg,#080B16,#0D1222 60%,#080B16);
+        }
+
+        .grid {
+            position: absolute;
+            inset: -50%;
+            opacity: .17;
+            background-image:
+                linear-gradient(rgba(109,124,255,.12) 1px,transparent 1px),
+                linear-gradient(90deg,rgba(109,124,255,.12) 1px,transparent 1px);
+            background-size: 52px 52px;
+            transform: perspective(600px) rotateX(58deg);
+            animation: gridDrift 28s linear infinite;
+            mask-image: linear-gradient(to bottom,transparent,black,transparent);
+        }
+
+        .orb {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: .17;
+            animation: orbFloat 12s ease-in-out infinite alternate;
+        }
+
+        .orb-one {
+            background: var(--primary);
+            top: 8%;
+            left: -130px;
+        }
+
+        .orb-two {
+            background: var(--secondary);
+            bottom: 4%;
+            right: -130px;
+            animation-delay: -5s;
+        }
+
+        #particles {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .app {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            padding: 28px clamp(20px,5vw,72px);
+        }
+
+        .topbar {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            font-weight: 750;
+            letter-spacing: 1px;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(109,124,255,.4);
+            border-radius: 11px;
+            background: rgba(109,124,255,.1);
+            color: var(--accent);
+            box-shadow: 0 0 22px rgba(109,124,255,.12);
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--muted);
+            font-size: 11px;
+            letter-spacing: .5px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #64F0B0;
+            box-shadow: 0 0 12px #64F0B0;
+            animation: pulse 2s infinite;
+        }
+
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            place-items: center;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            animation: screenIn .7s ease both;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .hero {
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 15px;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            background: rgba(255,255,255,.025);
+            color: var(--muted);
+            font-size: 11px;
+            margin-bottom: 32px;
+        }
+
+        .eyebrow-line {
+            width: 18px;
+            height: 1px;
+            background: var(--accent);
+        }
+
+        .hero-title {
+            font-size: clamp(36px,7vw,76px);
+            line-height: 1.35;
+            font-weight: 850;
+            margin-bottom: 24px;
+        }
+
+        .gradient {
+            display: inline-block;
+            color: var(--primary);
+            background: linear-gradient(100deg,#6D7CFF,#B36DFF 50%,#54D9FF);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .description {
+            max-width: 520px;
+            margin: 0 auto;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .visual {
+            position: relative;
+            width: 190px;
+            height: 190px;
+            margin: 40px auto;
+            display: grid;
+            place-items: center;
+        }
+
+        .ring {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(109,124,255,.2);
+            border-radius: 50%;
+        }
+
+        .ring-one {
+            animation: rotate 20s linear infinite;
+        }
+
+        .ring-two {
+            inset: 18px;
+            border-color: rgba(179,109,255,.3);
+            border-style: dashed;
+            animation: rotate 30s linear infinite reverse;
+        }
+
+        .ring-three {
+            inset: 38px;
+            border-color: rgba(84,217,255,.22);
+            box-shadow: 0 0 45px rgba(109,124,255,.12);
+        }
+
+        .core {
+            width: 70px;
+            height: 70px;
+            border-radius: 22px;
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            background: linear-gradient(135deg,rgba(109,124,255,.2),rgba(179,109,255,.12));
+            border: 1px solid rgba(109,124,255,.5);
+            box-shadow: 0 0 40px rgba(109,124,255,.18);
+            animation: coreFloat 4s ease-in-out infinite;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .primary-button {
+            min-height: 56px;
+            min-width: 210px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 14px;
+            padding: 0 24px;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            background: linear-gradient(110deg,#6D7CFF,#8E65F8);
+            box-shadow: 0 8px 35px rgba(109,124,255,.2);
+            transition: transform .25s,box-shadow .25s;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 42px rgba(109,124,255,.35);
+        }
+
+        .secondary-button {
+            min-height: 48px;
+            padding: 0 22px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.035);
+            color: var(--text);
+            cursor: pointer;
+            transition: background .2s, transform .2s;
+        }
+
+        .secondary-button:hover {
+            background: rgba(255,255,255,.09);
+            transform: translateY(-2px);
+        }
+
+        .hint {
+            margin-top: 22px;
+            color: #626C89;
+            font-size: 11px;
+        }
+
+        .welcome-card {
+            max-width: 680px;
+            margin: 35px auto;
+            padding: clamp(25px,6vw,55px);
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 30px 100px rgba(0,0,0,.25);
+        }
+
+        .welcome-card h2 {
+            font-size: clamp(32px,6vw,58px);
+            line-height: 1.5;
+            margin: 22px 0;
+        }
+
+        .welcome-card p {
+            color: var(--muted);
+            line-height: 2;
+            margin-bottom: 28px;
+        }
+
+        .message-symbol {
+            font-size: 42px;
+            margin: 15px 0;
+            filter: drop-shadow(0 0 20px rgba(179,109,255,.4));
+        }
+
+        .message-label {
+            display: inline-block;
+            padding: 8px 15px;
+            border: 1px solid rgba(179,109,255,.25);
+            border-radius: 30px;
+            color: #C8A3FF;
+            font-size: 12px;
+            margin-bottom: 18px;
+            background: rgba(179,109,255,.07);
+        }
+
+        /* ==========================================
+           شاشة رسالة من القلب
+           ========================================== */
+
+        .letter-screen {
+            max-width: 900px;
+            margin: 30px auto;
+            width: 100%;
+        }
+
+        .letter-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .letter-heading .message-label {
+            margin-bottom: 12px;
+        }
+
+        .letter-heading h2 {
+            font-size: clamp(30px,5vw,52px);
+            line-height: 1.5;
+            margin: 8px 0 12px;
+        }
+
+        .letter-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .letter-card {
+            position: relative;
+            overflow: hidden;
+            padding: clamp(24px,5vw,54px);
+            border: 1px solid rgba(141,150,178,.2);
+            border-radius: 26px;
+            background:
+                radial-gradient(
+                    ellipse at top right,
+                    rgba(109,124,255,.10),
+                    transparent 42%
+                ),
+                linear-gradient(
+                    145deg,
+                    rgba(18,25,47,.91),
+                    rgba(11,15,30,.94)
+                );
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow:
+                0 30px 100px rgba(0,0,0,.30),
+                inset 0 1px 0 rgba(255,255,255,.035);
+        }
+
+        .letter-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 10%;
+            left: 10%;
+            height: 1px;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(84,217,255,.5),
+                rgba(179,109,255,.55),
+                transparent
+            );
+        }
+
+        .letter-topline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 22px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(141,150,178,.12);
+            color: #8791B0;
+            font-size: 11px;
+        }
+
+        .letter-topline span:first-child {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .letter-topline .tiny-star {
+            color: var(--accent);
+            font-size: 15px;
+        }
+
+        .letter-content {
+            text-align: right;
+            color: #DDE2F5;
+            font-size: clamp(15px,2vw,17px);
+            line-height: 2.25;
+        }
+
+        .letter-paragraph {
+            margin-bottom: 24px;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-paragraph:last-child {
+            margin-bottom: 0;
+        }
+
+        .letter-paragraph.signature {
+            color: #F4F6FF;
+            font-weight: 700;
+        }
+
+        .letter-paragraph.signature .heart {
+            color: #C8A3FF;
+            filter: drop-shadow(0 0 10px rgba(179,109,255,.35));
+        }
+
+        /* إعادة تشغيل تأثير ظهور الفقرات */
+
+        .letter-card.replaying .letter-paragraph {
+            animation: paragraphReveal .85s ease both;
+        }
+
+        .letter-card.replaying .letter-paragraph:nth-child(2) {
+            animation-delay: .25s;
+        }
+
+        .letter-card.replaying .letter-paragraph:nth-child(3) {
+            animation-delay: .55s;
+        }
+
+        .letter-card.replaying .letter-paragraph:nth-child(4) {
+            animation-delay: .85s;
+        }
+
+        .letter-card.replaying .letter-paragraph:nth-child(5) {
+            animation-delay: 1.15s;
+        }
+
+        .letter-card.replaying .letter-paragraph:nth-child(6) {
+            animation-delay: 1.45s;
+        }
+
+        .letter-card.replaying .letter-paragraph:nth-child(7) {
+            animation-delay: 1.75s;
+        }
+
+        .letter-card.replaying .letter-paragraph:nth-child(8) {
+            animation-delay: 2.05s;
+        }
+
+        .letter-card.replaying .letter-paragraph:nth-child(9) {
+            animation-delay: 2.35s;
+        }
+
+        .letter-actions {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .letter-actions .primary-button {
+            min-height: 50px;
+            min-width: 190px;
+        }
+
+        .letter-actions .secondary-button {
+            min-height: 50px;
+            min-width: 150px;
+        }
+
+        .letter-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: #737D9C;
+            font-size: 11px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .letter-footer span {
+            color: #B36DFF;
+        }
+
+        .footer {
+            width: 100%;
+            max-width: 1280px;
+            margin: 20px auto 0;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            color: #626C89;
+            font-size: 10px;
+        }
+
+        @keyframes pulse {
+            0%,100% { opacity: 1; }
+            50% { opacity: .35; }
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes coreFloat {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes orbFloat {
+            to { transform: translate(80px,-40px) scale(1.2); }
+        }
+
+        @keyframes gridDrift {
+            to { background-position: 0 52px; }
+        }
+
+        @keyframes screenIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes paragraphReveal {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+                filter: blur(3px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        @media(max-width:600px) {
+            .app {
+                padding: 22px 18px;
+            }
+
+            .brand {
+                font-size: 11px;
+            }
+
+            .status {
+                font-size: 9px;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+
+            .visual {
+                width: 155px;
+                height: 155px;
+                margin: 30px auto;
+            }
+
+            .core {
+                width: 60px;
+                height: 60px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .primary-button,
+            .secondary-button {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            .footer {
+                font-size: 9px;
+            }
+
+            .letter-screen {
+                margin: 18px auto;
+            }
+
+            .letter-heading {
+                margin-bottom: 22px;
+            }
+
+            .letter-card {
+                padding: 23px 19px;
+                border-radius: 21px;
+            }
+
+            .letter-content {
+                font-size: 15px;
+                line-height: 2.15;
+            }
+
+            .letter-paragraph {
+                margin-bottom: 20px;
+            }
+
+            .letter-topline {
+                font-size: 10px;
+            }
+
+            .letter-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .letter-actions .primary-button,
+            .letter-actions .secondary-button {
+                width: 100%;
+                max-width: 320px;
+            }
+        }
+
+        @media(min-width:900px) {
+            .letter-screen {
+                max-width: 850px;
+            }
+
+            .letter-content {
+                padding: 0 10px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+            }
+
+            .letter-card.replaying .letter-paragraph {
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background" aria-hidden="true">
+    <div class="grid"></div>
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <canvas id="particles"></canvas>
+</div>
+
+<div class="app">
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">✦</div>
+            <span>تجربة عيد الميلاد</span>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            <span>النظام يعمل</span>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- الشاشة الأولى: البداية -->
+        <section class="screen active" id="landing">
+
+            <div class="hero">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    تجربة استثنائية
+                    <span class="eyebrow-line"></span>
+                </div>
+
+                <h1 class="hero-title">
+                    بعض اللحظات
+                    <span class="gradient">تستحق التميّز</span>
+                </h1>
+
+                <p class="description">
+                    هناك أشخاص يستحقون أكثر من الكلمات المعتادة،
+                    ولهذا صُنعت هذه التجربة لتكون لحظة جميلة
+                    تُهدى إلى شخص مميز.
+                </p>
+
+                <div class="visual" aria-hidden="true">
+                    <div class="ring ring-one"></div>
+                    <div class="ring ring-two"></div>
+                    <div class="ring ring-three"></div>
+                    <div class="core">✦</div>
+                </div>
+
+                <div class="actions">
+                    <button class="primary-button" id="startButton">
+                        ابدأ التجربة
+                        <span>←</span>
+                    </button>
+                </div>
+
+                <p class="hint">تهيئة الرحلة الخاصة · 01 / 06</p>
+
+            </div>
+        </section>
+
+        <!-- الشاشة الثانية: الترحيب -->
+        <section class="screen" id="welcome">
+
+            <div class="welcome-card">
+
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    تم الاتصال بنجاح
+                </div>
+
+                <div class="visual" aria-hidden="true">
+                    <div class="ring ring-one"></div>
+                    <div class="ring ring-two"></div>
+                    <div class="ring ring-three"></div>
+                    <div class="core">🎉</div>
+                </div>
+
+                <h2>
+                    أهلاً بك<br>
+                    <span class="gradient" id="birthdayName"></span>
+                </h2>
+
+                <p>
+                    اليوم مو يوم عادي، واليوم خُصص حتى تكون
+                    إلك لحظة مختلفة عن كل الأيام.
+                    <br>
+                    جهز نفسك، لأن هناك رسالة تنتظرك.
+                </p>
+
+                <div class="actions">
+                    <button class="primary-button" id="openMessage">
+                        اكتشف المفاجأة
+                        <span>←</span>
+                    </button>
+
+                    <button class="secondary-button" id="backButton">
+                        العودة للبداية
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- الشاشة الثالثة: رسالة من القلب -->
+        <section class="screen" id="deferredMessage">
+
+            <div class="letter-screen">
+
+                <header class="letter-heading">
+
+                    <div class="message-label">
+                        ✧ رسالة خاصة من القلب ✧
+                    </div>
+
+                    <h2>
+                        <span class="gradient">رسالة من القلب</span>
+                    </h2>
+
+                    <p>
+                        إلى <span id="messageName"></span>،
+                        لأن بعض الأشخاص يستحقون كلمات لا تُنسى.
+                    </p>
+
+                </header>
+
+                <article
+                    class="letter-card"
+                    id="letterCard"
+                    aria-label="رسالة عيد الميلاد"
+                >
+
+                    <div class="letter-topline">
+                        <span>
+                            <span class="tiny-star">✦</span>
+                            رسالة شخصية
+                        </span>
+                        <span>كُتبت بكل محبة</span>
+                    </div>
+
+                    <div
+                        class="letter-content"
+                        id="letterContent"
+                        aria-live="polite"
+                    >
+
+                        <p class="letter-paragraph">
+                            اليوم يوم مميز جدًا بالنسبة إلي، يوم جميل يحمل بقلبي معنى أكبر من مجرد عيد ميلاد.
+                        </p>
+
+                        <p class="letter-paragraph">
+                            اليوم هو اليوم اللي وُلد بيه واحد من أعز أصدقائي، الشخص اللي من دخل حياتي لأول مرة، أنار عتمتها وأضاء ضلمتها، وخلّى حياتي اللي كانت مليئة بالوحدة والبؤس تصير حياة أجمل، مليئة بالضحكات والذكريات والأشياء اللي تستحق أن نعيش من أجلها.
+                        </p>
+
+                        <p class="letter-paragraph">
+                            يمكن ما تعرف شكد وجودك بحياتي غيّر أشياء كثيرة، وشكد أنا ممتن للصدفة الجميلة اللي جمعتني بيك، وللأيام اللي صرت بيها جزء من حياتي.
+                        </p>
+
+                        <p class="letter-paragraph">
+                            اليوم مو بس يوم ميلادك، اليوم ذكرى ميلاد شخص وجوده صار يعني إلي الكثير.
+                        </p>
+
+                        <p class="letter-paragraph">
+                            أتمنى من كل قلبي أن تكون سنتك الجديدة مليئة بالسعادة والنجاح، وأن تشوف بيها كل الأشياء الجميلة اللي تستحقها، وأن تبقى ضحكتك حاضرة مهما تغيّرت الأيام.
+                        </p>
+
+                        <p class="letter-paragraph signature">
+                            كل عام وأنت بألف خير يا أعز الأصدقاء، وكل عام وأنت نور جميل بحياة كل شخص يعرفك.
+                            <span class="heart">🤍</span>
+                        </p>
+
+                    </div>
+
+                    <div class="letter-footer">
+                        <span>✦</span>
+                        بعض الكلمات تبقى في القلب مهما مرّ الزمن
+                        <span>✦</span>
+                    </div>
+
+                </article>
+
+                <div class="letter-actions">
+
+                    <button
+                        class="primary-button"
+                        id="replayMessage"
+                        type="button"
+                    >
+                        <span>↻</span>
+                        إعادة قراءة الرسالة
+                    </button>
+
+                    <button
+                        class="secondary-button"
+                        id="messageBackButton"
+                        type="button"
+                    >
+                        العودة إلى الترحيب
+                    </button>
+
+                </div>
+
+                <p class="hint" style="text-align:center">
+                    صُنعت هذه اللحظة لتبقى ذكرى جميلة.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>تجربة رقمية للاحتفال</span>
+        <span>صُنعت بكل محبة ♥</span>
+    </footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ==========================================
+   تخصيص المشروع
+
+   غيّر الاسم من هذا السطر فقط عند إهداء الموقع
+   إلى شخص آخر.
+   ========================================== */
+
+const birthdayName = "نصرالله";
+
+/* ==========================================
+   إعداد الأسماء
+   ========================================== */
+
+document.getElementById("birthdayName").textContent = birthdayName;
+document.getElementById("messageName").textContent = birthdayName;
+document.title = "تجربة عيد الميلاد | " + birthdayName;
+
+/* ==========================================
+   نظام التنقل بين الشاشات
+   ========================================== */
+
+const screens = {
+    landing: document.getElementById("landing"),
+    welcome: document.getElementById("welcome"),
+    message: document.getElementById("deferredMessage")
+};
+
+let currentScreen = "landing";
+let navigationLocked = false;
+
+function showScreen(screenName) {
+    if (navigationLocked || !screens[screenName]) {
+        return;
+    }
+
+    if (screenName === currentScreen) {
+        return;
+    }
+
+    navigationLocked = true;
+
+    screens[currentScreen].classList.remove("active");
+
+    const target = screens[screenName];
+
+    target.classList.remove("active");
+    void target.offsetWidth;
+    target.classList.add("active");
+
+    currentScreen = screenName;
+
+    window.setTimeout(() => {
+        navigationLocked = false;
+    }, 750);
+}
+
+/* ==========================================
+   أزرار التنقل
+   ========================================== */
+
+document.getElementById("startButton").addEventListener("click", () => {
+    showScreen("welcome");
+});
+
+document.getElementById("backButton").addEventListener("click", () => {
+    showScreen("landing");
+});
+
+document.getElementById("openMessage").addEventListener("click", () => {
+    showScreen("message");
+});
+
+document.getElementById("messageBackButton").addEventListener("click", () => {
+    showScreen("welcome");
+});
+
+/* ==========================================
+   إعادة قراءة الرسالة
+
+   يعيد تشغيل تأثير ظهور الفقرات دون إعادة
+   تحميل الموقع أو تغيير الشاشة.
+   ========================================== */
+
+const letterCard = document.getElementById("letterCard");
+const replayMessageButton = document.getElementById("replayMessage");
+
+function replayMessage() {
+    letterCard.classList.remove("replaying");
+
+    // إعادة تهيئة الأنيميشن
+    void letterCard.offsetWidth;
+
+    letterCard.classList.add("replaying");
+}
+
+replayMessageButton.addEventListener("click", replayMessage);
+
+/* ==========================================
+   الجسيمات المتحركة بالخلفية
+   ========================================== */
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
+
+let particles = [];
+let animationFrame = null;
+let canvasWidth = 0;
+let canvasHeight = 0;
+let pixelRatio = 1;
+
+function createParticle(randomY) {
+    return {
+        x: Math.random() * canvasWidth,
+        y: randomY ? Math.random() * canvasHeight : canvasHeight + 10,
+        radius: Math.random() * 1.5 + 0.4,
+        speed: Math.random() * 0.25 + 0.08,
+        alpha: Math.random() * 0.45 + 0.12
+    };
+}
+
+function resizeCanvas() {
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvasWidth = window.innerWidth;
+    canvasHeight = window.innerHeight;
+
+    canvas.width = canvasWidth * pixelRatio;
+    canvas.height = canvasHeight * pixelRatio;
+
+    canvas.style.width = canvasWidth + "px";
+    canvas.style.height = canvasHeight + "px";
+
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+    const count = Math.min(65, Math.floor(canvasWidth / 12));
+
+    particles = Array.from(
+        { length: count },
+        () => createParticle(true)
+    );
+
+    if (reducedMotion) {
+        drawParticles();
+    }
+}
+
+function drawParticles() {
+    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(141,150,255,${p.alpha})`;
+        ctx.fill();
+    });
+}
+
+function animateParticles() {
+    if (reducedMotion) {
+        drawParticles();
+        return;
+    }
+
+    ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+
+    particles.forEach(p => {
+        p.y -= p.speed;
+
+        if (p.y < -10) {
+            Object.assign(p, createParticle(false));
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(141,150,255,${p.alpha})`;
+        ctx.fill();
+    });
+
+    animationFrame = requestAnimationFrame(animateParticles);
+}
+
+resizeCanvas();
+
+if (!reducedMotion) {
+    animateParticles();
+}
+
+let resizeTimer;
+
+window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+        resizeCanvas();
+    }, 150);
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && animationFrame) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+    } else if (!document.hidden && !reducedMotion) {
+        animateParticles();
+    }
+});
+</script>
+
+</body>
+</html>
